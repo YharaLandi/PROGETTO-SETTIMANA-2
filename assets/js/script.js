@@ -141,6 +141,10 @@ function formattaPrezzo(prezzo) {
   return "€ " + prezzo;
 }
 
+for (let i = 0; i < prodotti.length; i++) {
+  console.log( formattaPrezzo(prodotti[i].prezzo));
+}
+
 //Mi arrendo, sono mortificata 
 console.log(formattaPrezzo(19.99));
 
