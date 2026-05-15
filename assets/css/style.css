@@ -1,0 +1,372 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: #111;
+  background: #eeeeee;
+}
+
+/*********** HEADER ************/
+.header {
+  background: #131921;
+  padding: 16px 0;
+  width: 100%;
+}
+
+.headerInner {
+  width: 75%;
+  min-width: 700px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header a:hover {
+  text-decoration: underline;
+}
+
+/********** LOGO ***********/
+.logo {
+  display: inline-block;
+  color: #FF9900;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-right: 16px;
+  vertical-align: middle;
+}
+
+/************ SEARCH BAR *************/
+.searchBar {
+  display: inline-block;
+  width: 50%;
+  margin-right: 16px;
+  vertical-align: middle;
+  font-size: 0;
+}
+
+.searchBarInput {
+  display: inline-block;
+  width: 89%;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  border: none;
+  vertical-align: middle;
+  border-radius: 7px 0 0 7px;
+}
+
+.btnCerca {
+  display: inline-block;
+  width: 10%;
+  padding: 6px 0;
+  background: #FEBD69;
+  color: #111;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  vertical-align: middle;
+  border-radius: 0 7px 7px 0;
+}
+
+/*********** NAV *************/
+.headerNav {
+  display: inline-block;
+  vertical-align: middle;
+  background: #131921;
+}
+
+.headerNavLink {
+  display: inline-block;
+  color: #fff;
+  font-size: 0.9rem;
+  margin-right: 12px;
+  text-decoration: none;
+}
+
+.btnCarrello {
+  display: inline-block;
+  background: #232F3E;
+  color: #fff;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid #3a4a5a;
+  cursor: pointer;
+}
+
+.btnCarrello:hover {
+  text-decoration: underline;
+}
+
+/**************** HERO ***********/
+.hero {
+  background: #303F51;
+  padding: 64px 0;
+  text-align: center;
+  width: 100%;
+}
+
+.heroTitolo {
+  color: #fff;
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.heroSottotitolo {
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+/************* SEZIONI COMUNI ****************/
+.sectionInner {
+  width: 75%;
+  margin: 0 auto;
+  padding: 40px 0;
+  font-weight: 600;
+}
+
+.sectionTitolo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/************* CATEGORIE ****************/
+.categorie {
+  width: 100%;
+}
+
+.categorieGriglia {
+  font-size: 0;
+}
+
+.cardCategoria {
+  display: inline-block;
+  width: 23%;
+  margin-right: 2%;
+  border: 1px solid #ddd;
+  vertical-align: top;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 1rem;
+}
+
+.cardCategoria:hover {
+  margin-top: -5px;
+  margin-bottom: 5px;
+}
+
+.cardCategoria:last-child {
+  margin-right: 0;
+}
+
+.cardCategoriaImmagine {
+  width: 100%;
+  height: 160px;
+  text-align: center;
+  line-height: 160px;
+}
+
+.elettronica .cardCategoriaImmagine {
+  background: #232F3E;
+  border-radius: 10px 10px 0 0;
+}
+
+.libri .cardCategoriaImmagine {
+  background: #C45500;
+  border-radius: 10px 10px 0 0;
+}
+
+.abbigliamento .cardCategoriaImmagine {
+  background: #146EB4;
+  border-radius: 10px 10px 0 0;
+}
+
+.casa .cardCategoriaImmagine {
+  background: #067D62;
+  border-radius: 10px 10px 0 0;
+}
+
+.libri .cardCategoriaLabel {
+  font-size: 5rem;
+}
+
+.casa .cardCategoriaLabel {
+  font-size: 6rem;
+}
+
+.cardCategoriaLabel {
+  display: inline-block;
+  width: 100%;
+  color: #EEEEEE;
+  font-size: 1.4rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cardCategoriaNome {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 12px 4px;
+}
+
+.cardCategoriaLink {
+  display: block;
+  padding: 0 12px 14px;
+  color: #146EB4;
+  font-size: 0.875rem;
+}
+.cardCategoriaLink:hover {
+    text-decoration: underline;
+
+}
+/************** GRIGLIA PRODOTTI *************/
+.prodotti {
+  width: 100%;
+}
+
+.griglia {
+  font-size: 0;
+}
+
+#prodotti {
+  color: black;
+}
+
+.cardProdotto {
+  display: inline-block;
+  width: 23%;
+  margin-right: 2%;
+  margin-bottom: 16px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: #fff;
+  vertical-align: top;
+  font-size: 1rem;
+}
+
+.cardProdotto:nth-child(4n) {
+  margin-right: 0;
+}
+
+.cardProdottoImmagine {
+  width: 100%;
+  display: block;
+  padding: 12px;
+  border-radius: 7px;
+}
+
+.cardProdottoBody {
+  padding: 12px;
+  height: 120px;
+}
+
+.cardProdottoNome {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.cardProdottoStelle {
+  color: #FF9900;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.cardProdottoStelle span {
+  color: #146EB4;
+  font-size: 0.8rem;
+}
+
+.cardProdottoPrezzo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #B12704;
+  margin-bottom: 10px;
+}
+
+.btnAggiungi {
+  display: block;
+  width: 90%;
+  margin: 0 auto 12px;
+  padding: 9px;
+  background: #FFD814;
+  color: #111;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+.btnAggiungi:hover {
+  background: #F7CA00;
+}
+
+.btnAggiungi:disabled {
+  background: #d5d9d9;
+  color: #888;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/*********** FOOTER **************/
+.footer {
+  background: #232F3E;
+  padding: 40px 0;
+  width: 100%;
+}
+
+.footerInner {
+  width: 75%;
+  min-width: 700px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footerColonna {
+  display: inline-block;
+  width: 30%;
+  margin-right: 4%;
+  vertical-align: top;
+}
+
+.footerColonna:last-child {
+  margin-right: 0;
+}
+
+.footerColonnaTitolo {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.footerColonnaLink {
+  display: block;
+  color: #ccc;
+  font-size: 0.875rem;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
