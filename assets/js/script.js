@@ -124,6 +124,7 @@ const prodotti = [
 
 
 
+
 /* VERSIONE INTERMEDIA — formattaPrezzo(prezzo)
    Funzione che ritorna una stringa tipo "€ 19,99".
    Esempio in console.log: Monitor: € 150,00
@@ -141,7 +142,7 @@ function formattaPrezzo(prezzo) {
 }
 
 
-
+console.log(formattaPrezzo(19.99));
 
 
 
@@ -167,14 +168,15 @@ function stelline(rating) {
   let risultato = "";//creiamo una stringa vuota dove "entreranno" le stelline
   for (let i = 1; i <= 5; i++) {//gira sempre 5 volte con <=5
     if (i <= rating) {//se i è minore uguale al valore di rating, agiungi stella piena
-      risultato += '<i class="bi bi-star-fill"></i>';
+      risultato += '★';
     } else {//altrimenti, agiungi stella vuota
-      risultato += '<i class="bi bi-star"></i>';
+      risultato += '☆';
     }
   }
   return risultato;
 }
 
+console.log(stelline(3));
 
 
 
@@ -204,6 +206,8 @@ function filtraPerCategoria(categoria) {
   }
   return risultato;
 }
+console.log(filtraPerCategoria('Elettronica'));
+console.log(filtraPerCategoria('Casa'));
 
 
 
@@ -239,6 +243,7 @@ function filtraDisponibiliERating() {
   }
   return risultato;
 }
+console.log(filtraDisponibiliERating());
 
 
 
@@ -250,7 +255,7 @@ function filtraDisponibiliERating() {
 
 
 
-/* --------------------------------------------------------------
+
 
 /* VERSIONE AVANZATA — renderProdotti(lista)
    Funzione che, dato un array di prodotti, genera la griglia nel DOM.
@@ -258,6 +263,64 @@ function filtraDisponibiliERating() {
 */
 
 /* SCRIVI QUI LA TUA RISPOSTA */
+/*
+  ANALISI:
+-Vado a prendere il contenitore #prodotti nella pagina con querySelector che è il div vuoto nell'HTML
+-Creo una variabile che chiamo html che essendo una stringa vuota si riempirà man mano che viene eseguito il for 
+-Ogni giro prendo l'elemento in posizione i con lista[i] e costruisco la sua card. 
+-poi se lista[i].disponibile è true metto aggiungi al carrello", altrimenti metto il bottone disabilitato con "Esaurito"(come me).
+-Poi aggiungo alla stringa di "let html" l'HTML della card — immagine, nome, stelline, prezzo e bottone. Uso i template literals con ${} per infilare i valori reali di lista[i] dentro la stringa
+- Alla fine del ciclo html contiene tutte le card costruite una dopo l'altra. uso innerHTML che permette di mettere roba dentro il div selezionato con il query selector 
+- renderProdotti(prodotti); chiamo la funzione passandogli l'array prodotti originale del 1 eser così la griglia 
+*/
+
+function renderProdotti(lista) {
+  const container = document.querySelector("#prodotti");
+  let html = "";
+ 
+  for (let i = 0; i < lista.length; i++) {
+    let bottone;
+    if (lista[i].disponibile === true) {
+      bottone = `<button class="btnAggiungi">Aggiungi al carrello</button>`;
+    } else {
+      bottone = `<button class="btnAggiungi" disabled>Esaurito</button>`;
+    }
+ 
+    html += `
+      <div class="cardProdotto">
+        <img class="cardProdottoImmagine" src="${lista[i].immagine}" alt="${lista[i].nome}">
+        <div class="cardProdottoBody">
+          <div class="cardProdottoNome">${lista[i].nome}</div>
+          <div class="cardProdottoStelle">${stelline(lista[i].rating)} <span>(${lista[i].rating}.0)</span></div>
+          <div class="cardProdottoPrezzo">${formattaPrezzo(lista[i].prezzo)}</div>
+        </div>
+        ${bottone}
+      </div>
+    `;
+  }
+ 
+  container.innerHTML = html;
+}
+renderProdotti(prodotti);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* VERSIONE AVANZATA — Aggiungi al carrello
