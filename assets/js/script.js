@@ -141,7 +141,7 @@ function formattaPrezzo(prezzo) {
   return "€ " + prezzo;
 }
 
-
+//Mi arrendo, sono mortificata 
 console.log(formattaPrezzo(19.99));
 
 
@@ -274,34 +274,6 @@ console.log(filtraDisponibiliERating());
 - renderProdotti(prodotti); chiamo la funzione passandogli l'array prodotti originale del 1 eser così la griglia 
 */
 
-function renderProdotti(lista) {
-  const container = document.querySelector("#prodotti");
-  let html = "";
- 
-  for (let i = 0; i < lista.length; i++) {
-    let bottone;
-    if (lista[i].disponibile === true) {
-      bottone = `<button class="btnAggiungi">Aggiungi al carrello</button>`;
-    } else {
-      bottone = `<button class="btnAggiungi" disabled>Esaurito</button>`;
-    }
- 
-    html += `
-      <div class="cardProdotto">
-        <img class="cardProdottoImmagine" src="${lista[i].immagine}" alt="${lista[i].nome}">
-        <div class="cardProdottoBody">
-          <div class="cardProdottoNome">${lista[i].nome}</div>
-          <div class="cardProdottoStelle">${stelline(lista[i].rating)} <span>(${lista[i].rating}.0)</span></div>
-          <div class="cardProdottoPrezzo">${formattaPrezzo(lista[i].prezzo)}</div>
-        </div>
-        ${bottone}
-      </div>
-    `;
-  }
- 
-  container.innerHTML = html;
-}
-renderProdotti(prodotti);
 
 
 
